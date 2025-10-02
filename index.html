@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OLX Clone</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1 class="logo">OLX</h1>
+      <select id="location">
+        <option value="Pakistan">Pakistan</option>
+        <option value="Karachi">Karachi</option>
+        <option value="Lahore">Lahore</option>
+        <option value="Islamabad">Islamabad</option>
+      </select>
+      <input type="text" id="search" placeholder="Find Cars, Mobile Phones and more...">
+    </div>
+    <div class="nav-right">
+      <button id="authBtn">Login / Signup</button>
+      <button id="postBtn" disabled>+ Sell</button>
+
+      <!-- ✅ New Profile Section -->
+      <div id="profile" class="hidden">
+        <span id="profileName"></span> | 
+        <span id="profileEmail"></span>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeAuth" class="close">&times;</span>
+      <h2 id="authTitle">Sign In</h2>
+      <form id="authForm">
+        <input type="text" id="name" placeholder="Enter Name" class="hidden">
+        <input type="email" id="email" placeholder="Enter Email" required>
+        <input type="password" id="password" placeholder="Enter Password" required>
+        <button type="submit">Submit</button>
+      </form>
+      <p id="toggleAuth">Don't have an account? <span class="link">Sign Up</span></p>
+    </div>
+  </div>
+
+  <!-- Post Ad Form -->
+  <section id="adFormSection" class="hidden">
+    <form id="adForm">
+      <h2>Post Your Ad</h2>
+      <input type="text" id="title" placeholder="Ad Title" required>
+      <input type="text" id="category" placeholder="Category" required>
+      <input type="number" id="price" placeholder="Price" required>
+      <input type="text" id="image" placeholder="Image URL" required>
+      <input type="text" id="locationInput" placeholder="Location" required>
+      <textarea id="description" placeholder="Description"></textarea>
+      <button type="submit">Post Ad</button>
+      <button type="button" id="cancelForm">Cancel</button>
+    </form>
+  </section>
+
+  <!-- Ads Container -->
+  <section id="ads-container"></section>
+</body>
+</html>
+
+
+
+
